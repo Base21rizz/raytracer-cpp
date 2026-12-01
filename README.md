@@ -82,30 +82,7 @@ Get-ChildItem -Include *.h,*.cpp -Recurse | ForEach-Object { "=== $($_.Name) ===
 ```bash
 for f in *.h *.cpp; do echo "=== $f ==="; cat "$f"; echo ""; done > context.txt
 ```
-
-#### 4. AI Continuation Prompt
-
-Attach `context.txt` and paste the following prompt to continue development cleanly:
-
-```text
-I am continuing development on a scratch-built, dependency-free C++23 CPU path tracer (`raytracer-cpp`). I have attached the full codebase (`context.txt`).
-
-Current architecture & specs:
-- Language/Toolchain: C++23 (GCC / MinGW-w64), standard library only (zero external C++ dependencies), paired with a stdlib-only Python script (`ppm_to_png.py`) for PNG export.
-- Core files: `rtweekend.h`, `vec3.h`, `ray.h`, `color.h`, `hittable.h`, `hittable_list.h`, `sphere.h`, `material.h`, `camera.h`, `main.cpp`.
-- Implemented features: Lambertian/Metal/Dielectric materials, positionable camera with FOV and thin-lens depth of field, multi-sample jittered AA, gamma-2 correction, and dynamic scanline multithreading (`std::thread`, `std::atomic`, `thread_local std::mt19937`).
-- Baseline performance: 1200x675, 500 spp, 50 max depth, ~480 spheres in ~443s on 12 CPU threads (linear scene scan, no acceleration structure).
-
-Constraints for all changes:
-1. Keep the engine 100% dependency-free (C++23 standard library only).
-2. Preserve thread safety (`thread_local` RNG, lock-free scanline dispatch, immutable shared scene state during render).
-3. Follow the existing header/coding style and keep changes modular and incremental.
-4. Explain the math/algorithm briefly before giving exact file-by-file code updates and the build command.
-
-Next feature I want to implement: [INSERT FEATURE HERE — e.g., AABB + BVH acceleration, textures, emissive lights + Cornell Box, or triangle meshes]
-```
-
-#### 5. Recommended Next Milestones
+#### 4. Recommended Next Milestones
 
 - **BVH Acceleration**: Add Axis-Aligned Bounding Boxes (`aabb.h`) and a Bounding Volume Hierarchy (`bvh.h`) to reduce ray-scene intersection from $O(N)$ to $O(\log N)$.
 - **Lighting & Emissives**: Add diffuse light materials, configurable background color, and quad primitives to render a Cornell Box.
